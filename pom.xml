@@ -1,0 +1,82 @@
+<!-- RedSearch/pom.xml -->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>dev.sebasrojas</groupId>
+    <artifactId>redsearch</artifactId>
+    <version>1.0.0</version>
+    <packaging>pom</packaging>
+
+    <name>RedSearch</name>
+    <description>Framework de búsqueda (uninformed e informed) + CLI/GUI</description>
+
+    <modules>
+        <module>core</module>
+        <module>util</module>
+        <module>algos</module>
+        <module>examples</module>
+        <module>app-cli</module>
+        <module>app-gui</module>
+        <module>comparisons</module>
+    </modules>
+
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <maven.compiler.release>21</maven.compiler.release>
+        <exec.mainClass>search.app.cli.Main</exec.mainClass>
+        <javafx.version>21</javafx.version>
+        <jgrapht.version>1.5.2</jgrapht.version>
+    </properties>
+
+    <build>
+        <pluginManagement>
+            <plugins>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-compiler-plugin</artifactId>
+                    <version>3.13.0</version>
+                    <configuration>
+                        <release>${maven.compiler.release}</release>
+                    </configuration>
+                </plugin>
+
+                <plugin>
+                    <groupId>org.codehaus.mojo</groupId>
+                    <artifactId>exec-maven-plugin</artifactId>
+                    <version>3.5.0</version>
+                    <configuration>
+                        <mainClass>${exec.mainClass}</mainClass>
+                    </configuration>
+                </plugin>
+
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-assembly-plugin</artifactId>
+                    <version>3.7.1</version>
+                    <configuration>
+                        <archive>
+                            <manifest>
+                                <mainClass>${exec.mainClass}</mainClass>
+                            </manifest>
+                        </archive>
+                        <descriptorRefs>
+                            <descriptorRef>jar-with-dependencies</descriptorRef>
+                        </descriptorRefs>
+                    </configuration>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+    </build>
+
+    <profiles>
+        <!-- Compila para Java 17 si algún entorno lo exige -->
+        <profile>
+            <id>java17</id>
+            <properties>
+                <maven.compiler.release>17</maven.compiler.release>
+            </properties>
+        </profile>
+    </profiles>
+</project>

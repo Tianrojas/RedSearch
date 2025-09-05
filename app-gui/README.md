@@ -1,0 +1,1 @@
+Se ejecuta solo con mvn javafx:run desde terminal
